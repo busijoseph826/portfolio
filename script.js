@@ -7,10 +7,10 @@
   const form = document.getElementById("form");
   const message = document.getElementById("msg");
 
-  // Theme preference: start dark, remember the visitor's choice when storage is available.
+  // Theme preference: use the Positivus-inspired light theme by default and remember the visitor's choice.
   let savedTheme = null;
   try { savedTheme = localStorage.getItem("joseph-portfolio-theme"); } catch (_) {}
-  if (savedTheme === "light" || savedTheme === "dark") root.dataset.theme = savedTheme;
+  root.dataset.theme = savedTheme === "dark" ? "dark" : "light";
   updateThemeButton();
 
   function updateThemeButton() {
